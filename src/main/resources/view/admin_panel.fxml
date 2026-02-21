@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="edu.hu.cafeteria.controller.AdminController"
+           prefWidth="1000" prefHeight="700">
+
+    <!-- Background Image -->
+    <ImageView fitHeight="700" fitWidth="1000" preserveRatio="false">
+        <Image url="@/images/cafeteria_vibe_bg.png" />
+    </ImageView>
+
+    <!-- Overlay to dim background Slightly -->
+    <Region style="-fx-background-color: rgba(255,255,255,0.85);" />
+
+    <BorderPane>
+        <top>
+            <VBox style="-fx-background-color: rgba(44, 62, 80, 0.95); -fx-padding: 10 20;">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                        <Image url="@/images/cafeteria_logo.png" />
+                    </ImageView>
+                    <Label text="Admin Panel - Smart Cafeteria System"
+                           style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="Logout"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;"
+                            onAction="#handleLogout" />
+                </HBox>
+            </VBox>
+        </top>
+
+        <center>
+            <TabPane fx:id="mainTabPane" side="TOP" tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: transparent;">
+                <!-- Home (Dashboard) Tab -->
+                <Tab text="Dashboard">
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                        <VBox spacing="30" style="-fx-padding: 30;">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <VBox>
+                                    <Label text="System Overview" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                                    <Label text="Real-time cafeteria statistics and quick controls." style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;" />
+                                </VBox>
+                            </HBox>
+                            
+                            <FlowPane hgap="25" vgap="25">
+                                <VBox alignment="CENTER_LEFT" prefHeight="130" prefWidth="200" spacing="10" 
+                                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+                                    <Label text="TOTAL STUDENTS" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                                    <Label fx:id="totalStudentsLabel" text="0" style="-fx-text-fill: #2c3e50; -fx-font-size: 36px; -fx-font-weight: bold;" />
+                                    <Label text="Registration Active" style="-fx-text-fill: #27ae60; -fx-font-size: 11px;" />
+                                </VBox>
+                                
+                                <VBox alignment="CENTER_LEFT" prefHeight="130" prefWidth="200" spacing="10" 
+                                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+                                    <Label text="TODAY'S ATTENDANCE" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                                    <Label fx:id="todayAttendanceLabel" text="0%" style="-fx-text-fill: #2c3e50; -fx-font-size: 36px; -fx-font-weight: bold;" />
+                                    <Label text="Participation rate" style="-fx-text-fill: #3498db; -fx-font-size: 11px;" />
+                                </VBox>
+                                
+                                <VBox alignment="CENTER_LEFT" prefHeight="130" prefWidth="200" spacing="10" 
+                                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+                                    <Label text="ACTIVE SLOTS" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                                    <Label fx:id="activeSlotsLabel" text="0" style="-fx-text-fill: #2c3e50; -fx-font-size: 36px; -fx-font-weight: bold;" />
+                                    <Label text="Operating now" style="-fx-text-fill: #f39c12; -fx-font-size: 11px;" />
+                                </VBox>
+        
+                                <VBox alignment="CENTER_LEFT" prefHeight="130" prefWidth="200" spacing="10" 
+                                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+                                    <Label text="SYSTEM USERS" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                                    <Label fx:id="totalUsersLabel" text="0" style="-fx-text-fill: #2c3e50; -fx-font-size: 36px; -fx-font-weight: bold;" />
+                                    <Label text="Staff &amp; Admin" style="-fx-text-fill: #9b59b6; -fx-font-size: 11px;" />
+                                </VBox>
+                            </FlowPane>
+                            
+                            <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 0);">
+                                <Label text="Quick Actions" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                                <HBox spacing="15">
+                                    <Button onAction="#handleGenerateSchedule" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8;" text="Run Scheduler" />
+                                    <Button onAction="#handleViewSchedule" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8;" text="Live View" />
+                                    <Button onAction="#handleMarkAttendance" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8;" text="Attendance" />
+                                    <Button onAction="#handleAddStudent" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8;" text="+ Student" />
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- Students Tab -->
+                <Tab text="Students">
+                    <VBox spacing="15" style="-fx-padding: 20;">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                             <Label text="Student Database" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                             <Region HBox.hgrow="ALWAYS" />
+                             <TextField fx:id="studentSearchField" promptText="Search ID/Name..." prefWidth="200" style="-fx-background-radius: 15;"/>
+                             <Button text="+ Add" onAction="#handleAddStudent" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                             <Button text="Assign Meals" onAction="#handleAssignMeals" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                        </HBox>
+                        <TableView fx:id="studentsProfileTable" VBox.vgrow="ALWAYS" />
+                    </VBox>
+                </Tab>
+
+                <!-- Meal Slots & Menus Tab -->
+                <Tab text="Meals &amp; Menu">
+                    <HBox spacing="20" style="-fx-padding: 20;">
+                        <VBox spacing="15" prefWidth="350">
+                            <Label text="Manage Meal Slots" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                            <GridPane hgap="10" vgap="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10;">
+                                <Label text="Slot Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="slotNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Start Time:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="slotStartTimeField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="End Time:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="slotEndTimeField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Capacity:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <TextField fx:id="slotCapacityField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </GridPane>
+                            <HBox spacing="10">
+                                <Button text="Create" onAction="#handleCreateSlot" style="-fx-background-color: #27ae60; -fx-text-fill: white;" prefWidth="80"/>
+                                <Button text="Update" onAction="#handleUpdateSlot" style="-fx-background-color: #2196F3; -fx-text-fill: white;" prefWidth="80"/>
+                                <Button text="Delete" onAction="#handleDeleteSlot" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" prefWidth="80"/>
+                            </HBox>
+                            
+                            <Separator />
+                            
+                            <!-- Daily Menu Management -->
+                            <Label text="Set Daily Menu" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                            <VBox spacing="10" style="-fx-background-color: #e3f2fd; -fx-padding: 15; -fx-background-radius: 10;">
+                                <Label text="Selected Slot Menu:" style="-fx-font-weight: bold;"/>
+                                <TextArea fx:id="menuTextArea" prefHeight="80" promptText="Enter menu description (e.g. Shiro, Firfir, Rice)..." wrapText="true"/>
+                                <Button text="Save Menu for Today" onAction="#handleSaveMenu" style="-fx-background-color: #1565c0; -fx-text-fill: white;" maxWidth="Infinity"/>
+                            </VBox>
+                        </VBox>
+                        
+                        <VBox spacing="15" HBox.hgrow="ALWAYS">
+                            <Label text="Existing Meal Slots" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                            <TableView fx:id="mealSlotsTable" VBox.vgrow="ALWAYS" />
+                        </VBox>
+                    </HBox>
+                </Tab>
+
+                <!-- Configuration Tab (Users, Cafeterias) -->
+                <Tab text="System Configuration">
+                    <Accordion style="-fx-padding: 20;">
+                        <panes>
+                            <TitledPane text="Users Management">
+                                <VBox spacing="15">
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <TextField fx:id="newUsernameField" promptText="Username" />
+                                        <PasswordField fx:id="newPasswordField" promptText="Password" />
+                                        <TextField fx:id="newUserEmailField" promptText="Email" />
+                                        <ComboBox fx:id="newUserTypeCombo" />
+                                        <Button text="Add" onAction="#handleCreateUser" />
+                                        <Button text="Update" onAction="#handleUpdateUser" />
+                                        <Button text="Delete" onAction="#handleDeleteUser" />
+                                    </HBox>
+                                    <TableView fx:id="usersTable" prefHeight="300" />
+                                </VBox>
+                            </TitledPane>
+                            <TitledPane text="Cafeteria Management">
+                                <VBox spacing="15">
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <TextField fx:id="cafeteriaNameField" promptText="Name" />
+                                        <TextField fx:id="cafeteriaCapacityField" promptText="Capacity" />
+                                        <Button text="Add Cafeteria" onAction="#handleCreateCafeteria" />
+                                    </HBox>
+                                    <TableView fx:id="cafeteriasTable" prefHeight="250" />
+                                </VBox>
+                            </TitledPane>
+                        </panes>
+                    </Accordion>
+                </Tab>
+
+                <!-- Reports Tab -->
+                <Tab text="Attendance Reports">
+                    <VBox spacing="20" style="-fx-padding: 20;">
+                        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10;">
+                            <Label text="Select Date:" style="-fx-font-weight: bold;"/>
+                            <DatePicker fx:id="reportDatePicker" />
+                            <Button text="Show Stats" onAction="#handleGenerateReport" style="-fx-background-color: #2c3e50; -fx-text-fill: white;"/>
+                            <Button text="Export CSV" onAction="#handleExportReport" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                        </HBox>
+                        <Label text="Note: Use 'Meals &amp; Menu' tab to manage daily food descriptions." style="-fx-font-style: italic; -fx-text-fill: #666;"/>
+                        
+                        <VBox spacing="15" VBox.vgrow="ALWAYS">
+                            <Label text="Report Results:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                            <TextArea fx:id="reportArea" VBox.vgrow="ALWAYS" editable="false" 
+                                      style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 13px; -fx-background-radius: 5;" />
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </center>
+    </BorderPane>
+</StackPane>

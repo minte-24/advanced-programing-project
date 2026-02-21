@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.hu.cafeteria.controller.ScheduleController"
+      spacing="20" style="-fx-padding: 20; -fx-background-image: url('/images/cafeteria_vibe_bg.png'); -fx-background-size: cover; -fx-background-position: center center;">
+
+    <Label text="Schedule Overview"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+    <Label fx:id="statusLabel"
+           style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;" />
+
+    <HBox spacing="20">
+        <Button text="Refresh"
+                style="-fx-background-color: #3498db; -fx-text-fill: white;"
+                onAction="#handleRefresh" />
+    </HBox>
+
+    <Label text="Students"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <TableView fx:id="studentsTable" prefHeight="200" />
+
+    <Label text="Meal Slots"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <TableView fx:id="slotsTable" prefHeight="200" />
+</VBox>

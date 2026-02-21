@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.collections.*?>
+<?import java.lang.*?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="edu.hu.cafeteria.controller.LoginController"
+           prefWidth="500" prefHeight="600">
+
+    <!-- Background Image -->
+    <ImageView fitHeight="600" fitWidth="500" preserveRatio="false">
+        <Image url="@/images/cafeteria_vibe_bg.png" />
+    </ImageView>
+
+    <!-- Overlay to dim background -->
+    <Region style="-fx-background-color: rgba(0,0,0,0.4);" />
+
+    <BorderPane>
+        <center>
+            <VBox alignment="CENTER" spacing="20">
+                <!-- Header -->
+                <VBox alignment="CENTER" spacing="10">
+                    <ImageView fitHeight="80" fitWidth="80" preserveRatio="true">
+                        <Image url="@/images/cafeteria_logo.png" />
+                    </ImageView>
+                    <Label text="Smart Cafeteria"
+                           style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 10, 0, 0, 0);">
+                        <font>
+                            <Font name="System Bold" size="28" />
+                        </font>
+                    </Label>
+                    <Label text="Hawassa University"
+                           style="-fx-text-fill: white; -fx-font-size: 18px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 10, 0, 0, 0);">
+                        <font>
+                            <Font name="System" size="18" />
+                        </font>
+                    </Label>
+                    <Separator prefWidth="300" style="-fx-background-color: white;" />
+                </VBox>
+
+                <!-- Login Form -->
+                <VBox alignment="CENTER" spacing="15" maxWidth="350"
+                      style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 15; -fx-padding: 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 0);">
+                    <Label text="Login"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #333;">
+                        <font>
+                            <Font name="System Bold" size="24" />
+                        </font>
+                    </Label>
+
+                    <!-- Username Field -->
+                    <VBox spacing="5">
+                        <Label text="Username:" style="-fx-text-fill: #555; -fx-font-size: 14px;" />
+                        <TextField fx:id="usernameField"
+                                   prefWidth="250" prefHeight="35"
+                                   promptText="Enter username"
+                                   style="-fx-font-size: 14px; -fx-background-radius: 5;" />
+                    </VBox>
+
+                    <!-- Password Field -->
+                    <VBox spacing="5">
+                        <Label text="Password:" style="-fx-text-fill: #555; -fx-font-size: 14px;" />
+                        <PasswordField fx:id="passwordField"
+                                       prefWidth="250" prefHeight="35"
+                                       promptText="Enter password"
+                                       style="-fx-font-size: 14px; -fx-background-radius: 5;" />
+                    </VBox>
+
+                    <!-- User Type Selection -->
+                    <VBox spacing="5">
+                        <Label text="Login as:" style="-fx-text-fill: #555; -fx-font-size: 14px;" />
+                        <ComboBox fx:id="userTypeComboBox"
+                                  prefWidth="250" prefHeight="35"
+                                  style="-fx-font-size: 14px;"/>
+                    </VBox>
+
+                    <!-- Error Message -->
+                    <Label fx:id="errorLabel"
+                           style="-fx-text-fill: #d32f2f; -fx-font-size: 12px;"
+                           visible="false" />
+
+                    <!-- Login Button -->
+                    <Button text="Login"
+                            fx:id="loginButton"
+                            prefWidth="250" prefHeight="40"
+                            style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 5;"
+                            onAction="#handleLogin">
+                        <cursor>
+                            <Cursor fx:constant="HAND" />
+                        </cursor>
+                    </Button>
+
+                    <!-- Forgot Password -->
+                    <HBox alignment="CENTER">
+                        <Button text="Forgot Password?"
+                                style="-fx-background-color: transparent; -fx-text-fill: #2196F3; -fx-font-size: 12px;"
+                                onAction="#handleForgotPassword" />
+                    </HBox>
+                </VBox>
+
+                <!-- Footer -->
+                <Label text="© 2024 Hawassa University - Smart Cafeteria System"
+                       style="-fx-text-fill: white; -fx-font-size: 12px;" />
+            </VBox>
+        </center>
+
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20" />
+        </padding>
+    </BorderPane>
+</StackPane>
